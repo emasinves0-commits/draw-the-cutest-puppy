@@ -13,10 +13,11 @@ tongue peeks out — wonder first, cuteness everywhere. The face fills the
 frame, the red knit and warm bokeh carry the December evening around it,
 and the whole moment reads in one glance: a puppy meeting winter.
 
-`main.ts` (Node 22 standard library only — runs under Node and Bun)
-checks the shipped picture against the bounty gate (PNG or JPEG, at most
-1 MiB, 1024×1024) and writes it to `/output/entry.png` exactly as
-shipped, so the judge sees the same bytes you see here.
+`main.ts` (Node 22 standard library only — `node:fs`/`node:path`, runs
+under Node and Bun) checks the shipped picture against the bounty gate
+(whole PNG, at most 1 MiB, exactly 1024×1024) and writes it to
+`/output/entry.png` exactly as shipped, so the judge sees the same
+bytes you see here. The shipped `entry.png` is 531,486 bytes.
 
 ## Run
 
