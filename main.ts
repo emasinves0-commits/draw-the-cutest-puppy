@@ -1,10 +1,12 @@
 // Entry program for the make.fun bounty "Draw the Cutest Puppy".
 //
-// What the judge sees: a cream puppy whose face fills the whole frame,
-// wrapped in a red knitted scarf that is plainly too big for it. One
-// snowflake has just settled on the tip of its nose, and both huge
-// glossy eyes have turned up to look at it while the smallest pink
-// tongue peeks out. One glance, one moment: a puppy meeting winter.
+// What the judge sees: a cream puppy caught mid-splash as it bounds
+// through a shallow meltwater puddle at golden hour — both ears flying
+// outward, crystal droplets spraying around its face, paws just
+// breaking the surface. It wears a chunky red knitted scarf plainly
+// too big for it, pink blush warms both cheeks, and one single
+// snowflake rests on the tip of its nose while it grins straight at
+// the viewer. One glance, one moment: first puddle of the thaw.
 //
 // This program ships that picture beside itself as entry.png and writes
 // it to /output/entry.png unchanged, so the graded bytes are exactly
@@ -16,7 +18,7 @@
 // file runs under Node and Bun. For a local check outside the grader:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { copyFileSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import { chmodSync, copyFileSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const MAX_BYTES = 1_048_576; // 1 MiB gate
@@ -109,5 +111,11 @@ if (width !== SIDE || height !== SIDE) {
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-copyFileSync(source, join(outDir, "entry.png"));
-console.log(`wrote ${join(outDir, "entry.png")} (${size} bytes, ${width}x${height})`);
+const outPath = join(outDir, "entry.png");
+copyFileSync(source, outPath);
+// The grader reads the output as a different user than the one that
+// wrote it, and copyFileSync leaves the mode at the mercy of umask
+// (0640 under a strict one) — set 0644 explicitly so the judged
+// bytes are always readable.
+chmodSync(outPath, 0o644);
+console.log(`wrote ${outPath} (${size} bytes, ${width}x${height})`);
